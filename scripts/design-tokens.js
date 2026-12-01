@@ -65,7 +65,8 @@ export function extractDesignTokenColumns(rows) {
   const seen = new Set();
   rows.forEach((row) => {
     Object.keys(row).forEach((key) => {
-      if (!key.startsWith(':')) seen.add(key);
+      // Blocks says which blocks the picker offers a style for; it is not a token.
+      if (!key.startsWith(':') && toClassName(key) !== 'blocks') seen.add(key);
     });
   });
 

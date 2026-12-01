@@ -16,6 +16,10 @@ Replace `<org>` and `<site>` below with your DA organization and site names.
    you want to manage, such as Background, Foreground, Accent color, Layout
    split, Horizontal alignment, Vertical alignment, and Font sizes. The picker
    reads this sheet as `/config/styles.json`.
+   An optional **Blocks** column limits a style to some blocks (for example
+   `Hero, Styled Banner`): with a block selected, the picker offers only the
+   styles that name it or leave the cell empty. Sections and the page theme are
+   offered every style. Blocks does not become a CSS variable.
 2. Open the site's configuration at
    [https://da.live/config#/<org>/<site>/](https://da.live/config#/<org>/<site>/)
    open the `library` sheet, and add the following row:

@@ -571,11 +571,25 @@ class StylePicker {
     this.showStatus(message);
   }
 
+  /**
+   * Styles offered for the target. A block gets the styles whose Blocks column names it
+   * or is empty; sections and the page theme get every style.
+   */
+  offeredTokens() {
+    const column = this.columns.find((key) => toClassName(key) === 'blocks');
+    if (!column || this.target?.kind !== 'block') return this.tokens;
+    const block = toClassName(this.target.label.replace(/\(.*\)/, ''));
+    return this.tokens.filter((token) => {
+      const blocks = String(token.values[column] || '').split(',').map(toClassName).filter(Boolean);
+      return !blocks.length || blocks.includes(block);
+    });
+  }
+
   renderPreviews() {
     this.list.innerHTML = '';
     this.list.classList.toggle('is-disabled', !this.target);
     this.list.append(this.renderDefaultCard());
-    this.tokens.forEach((token) => {
+    this.offeredTokens().forEach((token) => {
       this.list.append(this.renderPreviewCard(token));
     });
   }
